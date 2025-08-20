@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  scraper:
+    build: .
+    container_name: yahoo-news-scraper
+    volumes:
+      - ./output:/app/output
+      - ./scraper.py:/app/scraper.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python scraper.py
